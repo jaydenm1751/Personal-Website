@@ -1,18 +1,15 @@
 
 import { Link, useParams } from "react-router-dom";
+import projectsData from "../data/projects.json";
+import type { Project } from "../data/project.types";
 
-const projectTitles: Record<string, string> = {
-  "canvas-lite": "Canvas-Lite",
-  "raft-key-value-store": "Raft Key-Value Store",
-  "cuda-k-means": "CUDA K-Means",
-  "world-cup-outcome-predictor": "World Cup Outcome Predictor",
-};
+const projects: Project[] = projectsData.projects as Project[];
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const title = slug ? projectTitles[slug] : undefined;
+  const project = projects.find((entry) => entry.slug === slug);
 
-  if (!title) {
+  if (!project) {
     return (
       <main className="project-detail-page">
         <p className="eyebrow">PROJECT NOT FOUND</p>
@@ -27,8 +24,15 @@ export default function ProjectDetail() {
       <Link className="back-link" to="/projects" data-log="project-detail:back-to-projects">
         ← All projects
       </Link>
-      <p className="eyebrow">PROJECT</p>
-      <h1>{title}</h1>
+      <p className="eyebrow">{project.category}</p>
+      <h1>{project.title}</h1>
+      <p>{project.description}</p>
+      {project.date && <p>{project.date}</p>}
+      <ul className="project-tags" aria-label="Technologies">
+        {project.technologies.map((technology) => (
+          <li className="project-tag" key={technology}>{technology}</li>
+        ))}
+      </ul>
     </main>
   );
 }
