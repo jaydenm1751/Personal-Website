@@ -12,49 +12,9 @@ import {
 } from 'lucide-react';
 import { Link } from "react-router-dom"
 import '../styles.css';
+import { projects } from "../data/projects";
 
-const highlighted_projects = [
-  {
-    number: '01',
-    type: 'BACKEND · SYSTEMS',
-    title: 'Canvas-Lite',
-    description:
-      'A learning-management backend built around role-based access, a relational data model, and a clean API.',
-    tags: ['FastAPI', 'PostgreSQL', 'Docker'],
-    private: false,
-    href: 'https://github.com/jaydenm1751/canvas-lite-backend',
-  },
-  {
-    number: '02',
-    type: 'DISTRIBUTED SYSTEMS',
-    title: 'Raft Key-Value Store',
-    description:
-      'Exploring consensus, replicated state, and the engineering trade-offs behind reliable distributed systems.',
-    tags: ['Python', 'Raft', 'gRPC'],
-    private: true,
-    href: 'https://github.com/jaydenm1751/Raft-KVStore',
-  },
-  {
-    number: '03',
-    type: 'PARALLEL SYSTEMS',
-    title: 'CUDA K-Means',
-    description:
-      'An optimized K-Means algorithm using CUDA kernels, achieving up to approximately 25× end-to-end speedup over the CPU baseline on tested datasets.',
-    tags: ['C++', 'CUDA', 'Thrust'],
-    private: true,
-    href: 'https://github.com/jaydenm1751/Lab2-CudaKMeans',
-  },
-  {
-    number: '04',
-    type: 'MACHINE LEARNING',
-    title: 'World Cup Outcome Predictor',
-    description:
-      'A data-driven look at international football results using historical match data and predictive models.',
-    tags: ['Python', 'Scikit-learn', 'MongoDB'],
-    private: false,
-    href: 'https://github.com/jaydenm1751/cap4770-finalproject',
-  },
-];
+const highlightedProjects = projects.filter((project) => project.featured);
 
 function Home() {
   return (
@@ -213,31 +173,31 @@ function Home() {
           </div>
 
           <div className="project-list">
-            {highlighted_projects.map((project) => (
-              <article className="project" key={project.number}>
-                <span className="project-number">{project.number}</span>
+            {highlightedProjects.map((project, index) => (
+              <article className="project" key={project.slug}>
+                <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
 
                 <div className="project-main">
-                  <span className="project-type">{project.type}</span>
+                  <span className="project-type">{project.category}</span>
                   <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+                  <p>{project.highlightDescription ?? project.description}</p>
 
                   <div className="tags" aria-label="Technologies used">
-                    {project.tags.map((tag) => (
+                    {project.technologies.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
                 </div>
 
-                {project.private ? (
+                {project.status === "Private" ? (
                   <div className="project-private">
                     <span>Private repository</span>
                     <p>Interested in the implementation? Reach out to see the code.</p>
                   </div>
-                ) : (
+                ) : project.repositoryUrl && (
                   <a
                     className="project-arrow"
-                    href={project.href}
+                    href={project.repositoryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${project.title} on GitHub (opens in a new tab)`}

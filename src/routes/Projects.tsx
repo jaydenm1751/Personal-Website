@@ -1,9 +1,6 @@
 
 import { Link } from "react-router-dom";
-import projectsData from "../data/projects.json";
-import type { Project } from "../data/project.types";
-
-const projects = projectsData.projects as Project[];
+import { projects } from "../data/projects";
 
 const categories = [
   "All projects",
@@ -75,7 +72,7 @@ export default function Projects() {
             <div className="project-card-body">
               <div className="project-card-meta">
                 <span>{project.category}</span>
-                <span>{project.status === "Public" ? "↗ GitHub" : "Private repo"}</span>
+                <span>{project.status === "Public" ? "Public repo" : "Private repo"}</span>
               </div>
 
               <h2>{project.title}</h2>

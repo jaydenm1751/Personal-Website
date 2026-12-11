@@ -14,6 +14,7 @@ export interface Project {
   status: "Public" | "Private";
   date?: string;
   featured?: boolean;
+  highlightDescription?: string;
   repositoryUrl?: string;
   demoUrl?: string;
   details?: ProjectDetails;
