@@ -1,18 +1,19 @@
-
 import { Link, useParams } from "react-router-dom";
+import { projects } from "../data/projects";
+import ProjectIntro from "../components/projects/ProjectIntro";
+import ProjectDescription from "../components/projects/ProjectDescription";
 
-const projectTitles: Record<string, string> = {
-  "canvas-lite": "Canvas-Lite",
-  "raft-key-value-store": "Raft Key-Value Store",
-  "cuda-k-means": "CUDA K-Means",
-  "world-cup-outcome-predictor": "World Cup Outcome Predictor",
-};
+const descriptions = import.meta.glob<string>("../content/projects/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const title = slug ? projectTitles[slug] : undefined;
+  const project = projects.find((entry) => entry.slug === slug);
 
-  if (!title) {
+  if (!project) {
     return (
       <main className="project-detail-page">
         <p className="eyebrow">PROJECT NOT FOUND</p>
@@ -22,13 +23,15 @@ export default function ProjectDetail() {
     );
   }
 
+  const markdown = descriptions[`../content/projects/${project.slug}.md`];
+
   return (
     <main className="project-detail-page">
       <Link className="back-link" to="/projects" data-log="project-detail:back-to-projects">
         ← All projects
       </Link>
-      <p className="eyebrow">PROJECT</p>
-      <h1>{title}</h1>
+      <ProjectIntro project={project} />
+      {markdown && <ProjectDescription markdown={markdown} />}
     </main>
   );
 }

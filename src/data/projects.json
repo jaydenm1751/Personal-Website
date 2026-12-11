@@ -2,6 +2,9 @@
   "projects": [
     {
       "slug": "canvas-lite",
+      "featured": true,
+      "highlightDescription": "A learning-management backend built around role-based access, a relational data model, and a clean API.",
+      "repositoryUrl": "https://github.com/jaydenm1751/canvas-lite-backend",
       "title": "Canvas-Lite",
       "category": "Backend · Systems",
       "description": "A learning management backend featuring role-based access control and a relational database.",
@@ -11,6 +14,8 @@
     },
     {
       "slug": "raft-key-value-store",
+      "featured": true,
+      "highlightDescription": "Exploring consensus, replicated state, and the engineering trade-offs behind reliable distributed systems.",
       "title": "Raft Key-Value Store",
       "category": "Distributed Systems",
       "description": "A distributed key-value store exploring consensus and replicated state.",
@@ -20,6 +25,8 @@
     },
     {
       "slug": "cuda-k-means",
+      "featured": true,
+      "highlightDescription": "An optimized K-Means algorithm using CUDA kernels, achieving up to approximately 25× end-to-end speedup over the CPU baseline on tested datasets.",
       "title": "CUDA K-Means",
       "category": "Parallel Systems",
       "description": "A parallel implementation of K-means clustering using GPU computing.",
@@ -29,6 +36,9 @@
     },
     {
       "slug": "world-cup-outcome-predictor",
+      "featured": true,
+      "highlightDescription": "A data-driven look at international football results using historical match data and predictive models.",
+      "repositoryUrl": "https://github.com/jaydenm1751/cap4770-finalproject",
       "title": "World Cup Outcome Predictor",
       "category": "Machine Learning",
       "description": "A machine learning project investigating international football match outcomes.",
