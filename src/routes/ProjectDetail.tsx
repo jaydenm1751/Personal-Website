@@ -1,6 +1,6 @@
-
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
+import ProjectIntro from "../components/projects/ProjectIntro";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -21,25 +21,7 @@ export default function ProjectDetail() {
       <Link className="back-link" to="/projects" data-log="project-detail:back-to-projects">
         ← All projects
       </Link>
-      <p className="eyebrow">{project.category}</p>
-      <h1>{project.title}</h1>
-      <p>{project.description}</p>
-      {project.date && <p>{project.date}</p>}
-      <ul className="project-tags" aria-label="Technologies">
-        {project.technologies.map((technology) => (
-          <li className="project-tag" key={technology}>{technology}</li>
-        ))}
-      </ul>
-      {project.status === "Public" && project.repositoryUrl && (
-        <a
-          href={project.repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-log={`project-detail:github:${project.slug}`}
-        >
-          View repository on GitHub ↗
-        </a>
-      )}
+      <ProjectIntro project={project} />
     </main>
   );
 }
