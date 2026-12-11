@@ -1,9 +1,6 @@
 
 import { Link, useParams } from "react-router-dom";
-import projectsData from "../data/projects.json";
-import type { Project } from "../data/project.types";
-
-const projects: Project[] = projectsData.projects as Project[];
+import { projects } from "../data/projects";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -33,6 +30,16 @@ export default function ProjectDetail() {
           <li className="project-tag" key={technology}>{technology}</li>
         ))}
       </ul>
+      {project.status === "Public" && project.repositoryUrl && (
+        <a
+          href={project.repositoryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-log={`project-detail:github:${project.slug}`}
+        >
+          View repository on GitHub ↗
+        </a>
+      )}
     </main>
   );
 }
