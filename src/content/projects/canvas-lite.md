@@ -8,4 +8,4 @@ The primary objective of this project was to gain practical experience in backen
 
 The application is containerized using Docker Compose to provide a consistent development environment, with API functionality validated through interactive OpenAPI documentation and seeded end-to-end scenarios.
 
-![Canvas-Lite List Courses API](../../../public/images/projects/canvas-lite/List_Courses_CLB.png)
+![Canvas-Lite List Courses API](/images/projects/canvas-lite/List_Courses_CLB.png)
