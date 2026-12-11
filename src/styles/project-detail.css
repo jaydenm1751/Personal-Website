@@ -48,3 +48,12 @@
   height: auto;
   margin: 24px auto;
 }
+
+.project-desc img[src*="/canvas-lite/diagrams/"] {
+  max-width: 100%;
+}
+
+.project-desc img[src$="/diagrams/data-model.png"],
+.project-desc img[src$="/diagrams/grading-workflow.png"] {
+  max-width: min(100%, 430px);
+}
