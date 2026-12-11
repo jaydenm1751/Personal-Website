@@ -7,3 +7,5 @@ Built with FastAPI, PostgreSQL, and SQLAlchemy, Canvas-Lite implements a RESTful
 The primary objective of this project was to gain practical experience in backend system design, API development, relational database modeling, authentication, and authorization. Rather than recreating Canvas in its entirety, Canvas-Lite focuses on establishing the foundational infrastructure necessary to support a functional learning management platform.
 
 The application is containerized using Docker Compose to provide a consistent development environment, with API functionality validated through interactive OpenAPI documentation and seeded end-to-end scenarios.
+
+![Canvas-Lite List Courses API](../../../public/images/projects/canvas-lite/List_Courses_CLB.png)

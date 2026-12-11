@@ -41,3 +41,10 @@
 .project-intro > a:hover {
   text-decoration: underline;
 }
+
+.project-desc img {
+  display: block;
+  max-width: min(100%, 640px);
+  height: auto;
+  margin: 24px auto;
+}
