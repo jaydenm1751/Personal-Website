@@ -1,0 +1,4 @@
+Copy canvas-lite.md and images/ together into your portfolio content directory.
+The Markdown uses Mermaid fenced diagrams. Enable Mermaid in your renderer or pre-render the diagrams to SVG. Ordinary Markdown renderers may show the diagram source instead.
+The existing screenshot is an authentic cropped development screenshot. The optional Playwright script captures fresh documentation views only, not authenticated requests. It has not been run against your local application.
+Before publishing, compare routes and implementation details against your current repository, review screenshots for sensitive information, and remove any claims that no longer match the code.
