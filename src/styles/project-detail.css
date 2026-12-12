@@ -57,3 +57,23 @@
 .project-desc img[src$="/diagrams/grading-workflow.png"] {
   max-width: min(100%, 430px);
 }
+
+.project-desc h2 {
+  margin: 70px 0 12px; /* Space above and below section headings */
+}
+
+.project-desc h3 {
+  margin: 24px 0 8px; /* Tighter spacing for subsections */
+}
+
+.project-desc p {
+  margin: 15px 0 16px;
+  line-height: 1.65;
+}
+
+.project-desc img {
+  display: block;
+  max-width: min(100%, 640px);
+  height: auto;
+  margin: 24px auto;
+}
