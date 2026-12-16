@@ -14,6 +14,7 @@ export default function ProjectDescription({ markdown }: { markdown: string }) {
     <section className="project-desc">
       {headings.length > 0 && (
         <nav className="project-toc" aria-label="On this page">
+          <p className="project-toc-title">On this page</p>
           <ul>
             {headings.map(({ id, text }) => (
               <li key={id}>
