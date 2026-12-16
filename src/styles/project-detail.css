@@ -42,6 +42,13 @@
   text-decoration: underline;
 }
 
+.project-desc {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
 .project-desc img {
   display: block;
   max-width: min(100%, 640px);
@@ -76,4 +83,24 @@
   max-width: min(100%, 640px);
   height: auto;
   margin: 24px auto;
+}
+
+.project-toc {
+  position: sticky;
+  top: 80px;
+}
+
+.project-writeup h2 {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 760px) {
+  .project-desc {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-toc {
+    position: static;
+  }
 }
