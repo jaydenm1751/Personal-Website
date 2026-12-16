@@ -173,7 +173,25 @@ The exact schema, implementation approach, and acceptance criteria remain TBD un
 - [ ] The design works for the intended range of project types.
 - [ ] The design remains consistent with the rest of the website.
 
-Detailed implementation tasks remain TBD until the content structure and page design are approved.
+### Canvas-Lite writeup layout
+
+Use Canvas-Lite to try the layout on an existing technical writeup. Keep the prose in Markdown and use shared components for figures and disclosures when those patterns repeat. The [project intro plan](project-intro.md) covers the header above the writeup.
+
+#### Table of contents
+
+- [x] Generate jump links from the Markdown's second-level headings.
+- [x] Add a visible “On this page” label, keyboard focus styling, and a wider sticky card near the left edge on desktop. Stack the card above the writeup on narrow screens.
+- [ ] Verify the sidebar position and width at desktop, tablet, and mobile sizes. Check that long labels wrap, sticky positioning works in a short viewport, and the fixed site header clears each heading after a jump.
+- [ ] Generate link targets and heading IDs from the same heading data. Cover inline formatting and repeated headings, and verify direct links to a section work after a reload.
+- [ ] Confirm writeups without second-level headings use the full content width. Consider highlighting the current section if readers have trouble tracking their place after the layout changes.
+
+#### Diagrams and supporting material
+
+- [ ] Start with **Relational data model**. Place the explanation beside the diagram on desktop and stack the diagram below the text on mobile. Include a caption and a link to the full-size diagram so the labels remain readable.
+- [ ] Apply the same layout to **Submission history and grading** if the first example works well. Keep the workflow diagram visible alongside the explanation.
+- [ ] Give the **Architecture** diagram the full writeup width and a short caption that tells readers what to look for.
+- [ ] Group the supporting Swagger screenshots under a native disclosure labeled **See submission and grading endpoints**. Keep the main explanation and workflow visible when it is closed.
+- [ ] Check figure placement, full-size links, and disclosure keyboard behavior on desktop and mobile. Use the same patterns for diagrams, charts, and schemas as other writeups are added.
 
 ## 9. Phase 6 — Implement Project Details
 
@@ -307,3 +325,4 @@ Update this document directly as decisions are made. No separate progress tracke
 - `specs/features/homepage.md`
 - `specs/features/projects-archive.md`
 - `specs/features/project-details.md`
+- [Project intro redesign](project-intro.md)
