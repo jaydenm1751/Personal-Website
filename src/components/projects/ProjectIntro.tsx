@@ -1,6 +1,13 @@
-import type { Project } from "../../data/project.types";
+import type { Project, ProjectHeading } from "../../data/project.types";
 
-export default function ProjectIntro({ project }: { project: Project }) {
+interface ProjecIntroProps {
+  project: Project;
+  headings: ProjectHeading[];
+}
+
+export default function ProjectIntro({ project, headings, }: ProjecIntroProps) {
+
+
   return (
     <header className="project-intro">
       <p className="eyebrow">{project.category}</p>
@@ -21,6 +28,18 @@ export default function ProjectIntro({ project }: { project: Project }) {
         >
           View repository on GitHub ↗
         </a>
+      )}
+      { headings.length > 0 && (
+        <nav className="project-toc" aria-label="On this page">
+          <p className="project-toc-title">On this page</p>
+          <ul>
+            {headings.map(({ id, text }) => (
+              <li key={id}>
+                <a href={`#${id}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
     </header>
   );

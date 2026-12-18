@@ -12,7 +12,7 @@ export default function ProjectDescription({ markdown }: { markdown: string }) {
 
   return (
     <section className="project-desc">
-      {headings.length > 0 && (
+       {/* headings.length > 0 && (
         <nav className="project-toc" aria-label="On this page">
           <p className="project-toc-title">On this page</p>
           <ul>
@@ -23,7 +23,7 @@ export default function ProjectDescription({ markdown }: { markdown: string }) {
             ))}
           </ul>
         </nav>
-      )}
+      )*/}
       <div className="project-writeup">
         <Markdown
           components={{

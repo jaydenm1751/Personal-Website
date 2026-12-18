@@ -19,3 +19,8 @@ export interface Project {
   demoUrl?: string;
   details?: ProjectDetails;
 }
+
+export interface ProjectHeading {
+  text: string;
+  id: string;
+}
