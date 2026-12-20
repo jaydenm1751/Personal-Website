@@ -3,6 +3,7 @@ import { projects } from "../data/projects";
 import ProjectIntro from "../components/projects/ProjectIntro";
 import ProjectDescription from "../components/projects/ProjectDescription";
 import getHeadings from "../components/projects/getHeadings";
+import ProjectTOC from "../components/projects/ProjectTOC";
 
 const descriptions = import.meta.glob<string>("../content/projects/*.md", {
   query: "?raw",
@@ -35,13 +36,30 @@ export default function ProjectDetail() {
 
   return (
     <main className="project-detail-page">
-      <Link className="back-link" to="/projects" data-log="project-detail:back-to-projects">
+      <Link
+        className="back-link"
+        to="/projects"
+        data-log="project-detail:back-to-projects"
+      >
         ← All projects
       </Link>
-      <ProjectIntro project={project} headings={headings} />
-      {markdown && (
-        <ProjectDescription markdown={markdown} headings={headings} />
-      )}
+
+      <div className="project-layout">
+        {headings.length > 0 && (
+          <ProjectTOC headings={headings} />
+        )}
+
+        <div className="project-content">
+          <ProjectIntro project={project} />
+
+          {markdown && (
+            <ProjectDescription
+              markdown={markdown}
+              headings={headings}
+            />
+          )}
+        </div>
+      </div>
     </main>
   );
 }

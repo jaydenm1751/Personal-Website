@@ -10,7 +10,6 @@ export default function ProjectDescription({
   markdown,
   headings,
 }: ProjectDescriptionProps) {
-
   return (
     <section className="project-desc">
       <div className="project-writeup">
