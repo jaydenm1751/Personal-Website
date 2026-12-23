@@ -1,6 +1,7 @@
 # Projects Archive Feature Specification
 
-**Status:** Draft  
+**Status:** Active MVP specification · Updated 2026-12-22
+
 **Feature:** Projects Archive  
 **Path:** `/projects`  
 **Depends on:** `constitution/constitution.md`, `specs/product-spec.md`, `specs/design-system-spec.md`, `plans/roadmap.md`, `specs/features/homepage.md`
@@ -19,7 +20,7 @@ The Projects Archive must:
 
 - Present a coherent collection of personal, academic, research, and other appropriate technical projects.
 - Make project titles, summaries, technologies, and relevant status information easy to scan.
-- Allow visitors to find projects using search and, where useful, category or technology filters.
+- Support text search and category filtering. Evaluate dedicated technology filters separately.
 - Provide consistent navigation to individual project detail pages.
 - Represent a range of technical interests rather than disproportionately emphasizing one area.
 - Support an expanding collection without requiring a redesign.
@@ -35,20 +36,11 @@ The Projects Archive must:
 
 The archive should support both quick scanning and deeper exploration.
 
-## 4. Existing Implementation
+## 4. Existing implementation
 
-The current Projects page already includes:
+[Projects.tsx](../../src/routes/Projects.tsx) renders the entire shared catalog at `/projects`. Each card links to its slug and shows abstract artwork, position, category, repository visibility, title, summary and technologies. The footer reports the full catalog size.
 
-- A project archive at `/projects`.
-- Four initial project entries: Canvas-Lite, Raft Key-Value Store, CUDA K-Means, and World Cup Outcome Predictor.
-- Project cards with titles, descriptions, technology information, and abstract project artwork.
-- Category-related presentation and technology labels.
-- Links into project detail routes.
-- A search input and category-filter controls that are currently disabled or marked as coming later.
-
-The existing implementation should be audited before changes are planned. Reuse useful components and styling, and address incomplete behavior rather than automatically replacing the page.
-
-The current project detail routes provide limited content, so archive links should be integrated with the Project Details feature as that feature is developed.
+Search and the category buttons are disabled. All projects appears selected by default. The following discovery requirements describe the next implementation work, including results, clearing and empty states.
 
 ## 5. Core User Experience
 
@@ -57,7 +49,7 @@ A visitor should be able to:
 1. Open the Projects Archive from the homepage or site navigation.
 2. Understand the purpose of the archive.
 3. Scan the available projects and their main technical characteristics.
-4. Search for projects or narrow the collection when the collection supports it.
+4. Search the catalog or select a category.
 5. Open a project for a more detailed explanation.
 6. Return to the archive and continue exploring.
 
@@ -103,26 +95,13 @@ Requirements:
 
 The archive should prioritize the quality and clarity of project information rather than maximizing the number of cards visible at once.
 
-### 6.3 Initial Project Inventory
+### 6.3 Project inventory
 
-The initial candidates already featured on the website are:
-
-1. **Canvas-Lite** — a learning management backend.
-2. **Raft Key-Value Store** — a distributed-systems project.
-3. **CUDA K-Means** — a GPU-accelerated clustering implementation.
-4. **World Cup Outcome Predictor** — a machine-learning prediction project.
-
-These entries are the starting inventory, not necessarily the final complete archive.
-
-Additional projects may be included after reviewing the existing resume, CV, repositories, and historical project materials. That research should establish which projects are worth featuring and what information can be verified about them.
-
-The archive should reflect the breadth of my work, including relevant systems, backend, parallel computing, machine learning, and other technical projects where supported by the actual project inventory.
-
-Do not create placeholder projects or invent details simply to make the archive appear more comprehensive.
+The [catalog](../../src/data/projects.json) currently contains 15 records. Four are featured on Home. All projects, including those with private repositories, have an internal detail route. Verify project material before adding records and keep private source code out of the published content.
 
 ### 6.4 Search
 
-The archive should support text search if the feature can be implemented cleanly with the available project metadata.
+Search must filter local records as the visitor types. Trim surrounding whitespace, treat an empty query as no restriction and match a case-insensitive substring in the title, description or any technology. Preserve catalog order.
 
 Requirements:
 
@@ -138,7 +117,7 @@ Search should operate on the project information available to the archive. It do
 
 ### 6.5 Category and Technology Filters
 
-The archive may provide category filters, technology filters, or both, depending on the verified project inventory and the value they add to browsing.
+Support one active category. All projects removes the category restriction while preserving the query. Combine a specific category and a query by requiring both to match. Separate technology controls remain optional.
 
 Requirements:
 
@@ -170,7 +149,7 @@ Requirements:
 - The empty state should explain that no projects match the current search or filters.
 - Provide an easy way to clear the active search or filters.
 - Avoid presenting a blank page as if it were a loading failure.
-- If a result count is displayed, it must accurately reflect the visible collection.
+- The existing footer count must follow the visible collection, including zero and one result.
 
 A separate loading state is unnecessary if the archive uses local project data and renders synchronously.
 
@@ -178,24 +157,18 @@ A separate loading state is unnecessary if the archive uses local project data a
 
 The archive, homepage, and Project Details pages must use a consistent representation of each project.
 
-The shared project information should support the following fields where applicable:
+The [Project interface](../../src/data/project.types.ts) describes each JSON record. The shared import uses a TypeScript assertion. Validate the actual data when editing the catalog.
 
-| Field | Purpose |
+| Fields | Meaning |
 |---|---|
-| `slug` | Stable identifier used in project detail URLs |
-| `title` | Display name of the project |
-| `summary` | Concise archive and homepage description |
-| `technologies` | Languages, frameworks, tools, and platforms used |
-| `categories` | Broad technical areas associated with the project |
-| `status` | Verified project status, if useful |
-| `featured` | Indicates whether the project is eligible for homepage promotion |
-| `repositoryUrl` | Public source repository, when available |
-| `demoUrl` | Public working demonstration, when available |
-| `image` or visual reference | Optional project-specific visual representation |
+| `slug`, `title`, `description` | Required stable route key, display title and shared summary |
+| `category`, `technologies` | Required category string and list of technology names |
+| `status` | Required Public or Private repository visibility, independent of project completion |
+| `featured`, `highlightDescription` | Optional homepage selection and short copy |
+| `repositoryUrl`, `demoUrl` | Optional destinations subject to verification |
+| `date`, `projectType`, `scope`, `role`, `result` | Optional intro facts |
 
-This is a conceptual field list, not a requirement to implement every field or use these exact property names.
-
-Project Details may need additional information such as problem statements, architecture, implementation choices, results, limitations, and lessons learned. Those fields should be defined in the Project Details specification rather than forcing all details into the archive data structure prematurely.
+Long-form content belongs in [project Markdown](project-details.md#8-shared-project-data-and-content-model).
 
 Requirements:
 
@@ -205,8 +178,6 @@ Requirements:
 - Project summaries and technologies must be accurate.
 - The homepage and archive must not maintain conflicting copies of project metadata.
 - The content structure should make it straightforward to add projects in the future.
-
-The implementation roadmap should determine the smallest maintainable data structure that supports the three core features.
 
 ## 8. Navigation and Routing
 
@@ -270,11 +241,11 @@ Historical project research is necessary for building a credible archive, but th
 
 The Projects Archive is ready for completion review when:
 
-- [ ] Visitors can navigate to the archive from the homepage or site navigation.
-- [ ] The page clearly introduces the project collection.
+- [x] Visitors can navigate to the archive from the homepage or site navigation.
+- [x] The page clearly introduces the project collection.
 - [ ] Each published project has an accurate title and concise summary.
-- [ ] Relevant technologies and categories are displayed consistently.
-- [ ] Every project intended to have a detail page links to the correct route.
+- [x] Relevant technologies and categories are displayed consistently.
+- [x] Every project intended to have a detail page links to the correct route.
 - [ ] Search narrows projects using the supported metadata.
 - [ ] Search is case-insensitive and works with active filters.
 - [ ] Available filters use meaningful, verified project metadata.
@@ -286,29 +257,19 @@ The Projects Archive is ready for completion review when:
 - [ ] The layout works at representative desktop, tablet, and mobile widths.
 - [ ] Keyboard navigation, focus states, and control labels are accessible.
 - [ ] No known critical navigation, rendering, or runtime defects remain.
-- [ ] The production build succeeds.
+- [x] The production build succeeds.
 
-## 13. Open Decisions
+## 13. Remaining decisions
 
-Resolve these during specification review or implementation planning:
-
-- What is the complete initial inventory of projects worth publishing?
-- Which categories best represent the actual breadth of the work?
-- Does the initial collection justify both category and technology filters?
-- Should the archive display project status, and if so, which status labels are meaningful?
-- Which projects should be featured on the homepage?
-- What project metadata should be required versus optional?
-- Should project visuals be unique to each project or follow the existing abstract visual style?
-- How should projects with private repositories or incomplete historical documentation be presented?
-- What is the simplest maintainable shared project data structure for the homepage, archive, and detail pages?
-
-These decisions should be grounded in the real project inventory and the existing implementation.
+- Decide how to map the nine catalog category strings to visible choices. Preserve access to every project through All projects. Account for differences in capitalization and composite labels.
+- Decide whether category text also belongs in free-text search and whether dedicated technology filters add value.
+- Decide whether filtered cards retain original artwork and numbering. Keep the slug stable regardless of position.
 
 ## 14. Definition of Done
 
 The Projects Archive feature is complete when its accepted requirements have been implemented and verified, published project information is accurate, navigation and browsing controls work as specified, responsive and accessibility checks have passed, and the production build succeeds.
 
-Implementation phases, TODO checklists, research tasks, progress, blockers, decisions, and verification evidence belong in `plans/features/projects-archive-rm.md`.
+Implementation phases, TODO checklists, research tasks, progress, blockers, decisions, and verification evidence belong in `plans/features/project-archive-rm.md`.
 
 ## 15. Related Documents
 
@@ -318,4 +279,4 @@ Implementation phases, TODO checklists, research tasks, progress, blockers, deci
 - `plans/roadmap.md`
 - `specs/features/homepage.md`
 - `specs/features/project-details.md`
-- `plans/features/projects-archive-rm.md`
+- `plans/features/project-archive-rm.md`
