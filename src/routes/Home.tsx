@@ -1,3 +1,5 @@
+// v0.3.0 --- updated at the bottom for display
+// styling v0.2.0
 
 import React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -287,6 +289,7 @@ function Home() {
         <a className="wordmark footer-mark" href="#home" aria-label="Back to home" data-log="home:footer-wordmark">
           J<span>.</span>GM
         </a>
+        <span>v0.3.0</span>
         <span>Made with curiosity, in Dallas, TX.</span>
         <a href="#home" data-log="home:footer-back-to-top">BACK TO TOP ↑</a>
         <span className="copyright">

@@ -1,6 +1,7 @@
 # Personal Website — Product Specification
 
-**Status:** Draft  
+**Status:** Active MVP specification · Updated 2026-12-22
+
 **Scope:** Product vision, audience, capabilities, and MVP boundaries  
 **Related Document:** `constitution/constitution.md`
 
@@ -96,7 +97,7 @@ Visitors should be able to accomplish the following:
 
 ## 5. Product Structure
 
-The product is organized around a small number of connected experiences. The exact layout and navigation will be defined in the relevant feature specs.
+The product is organized around a small number of connected experiences. The route and delivery status are tracked in the [roadmap](../plans/roadmap.md).
 
 ### 5.1 Home
 
@@ -171,7 +172,7 @@ The product should provide the following capabilities.
 ### Project Discovery
 
 - Present selected projects prominently.
-- Provide access to the broader project archive.
+- Provide access to the broader project archive with local text search, category filtering and clear recovery from empty results.
 - Help visitors understand projects at a glance.
 - Support navigation from project summaries to detailed pages.
 
@@ -345,15 +346,9 @@ If implementation discoveries reveal that this product spec needs to change, upd
 
 ---
 
-## 13. Open Questions
+## 13. Current decisions and remaining questions
 
-These questions should be resolved through design exploration, repository review, or feature planning rather than guessed prematurely.
-
-- Which projects should receive the most prominent placement on the homepage?
-- How should visitors browse and distinguish projects across different technical areas?
-- What level of technical detail should be the default on project pages, and what should be optional?
-- Which existing website capabilities should be retained, improved, or replaced?
-- What visual identity best represents the website while supporting both professional and personal content?
-- What is the simplest maintainable way to manage project content as the archive grows?
-
-These are intentional areas for further discovery, not blockers to defining the product's overall direction.
+- [Home](features/homepage.md) highlights a curated subset of the [archive](features/project-archive.md). Catalog order and the featured flag determine the selection.
+- [Project details](features/project-details.md) pair a short, factual intro with optional Markdown. Canvas-Lite sets an example of technical depth. Scale other pages to the available evidence.
+- [About, resume and contact](features/about-contact.md) cover background, professional resources and reliable communication. The public resume destination and the choice of direct email or actual form delivery on About remain open.
+- The [design system](design-system-spec.md) documents the implemented light theme. The [roadmap](../plans/roadmap.md) separates launch checks from future personal content.

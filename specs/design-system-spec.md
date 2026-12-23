@@ -1,6 +1,7 @@
 # Personal Website — Design System Specification
 
-**Status:** Draft  
+**Status:** Active MVP specification · Updated 2026-12-22
+
 **Scope:** Visual identity, design principles, shared interface conventions, and responsive behavior  
 **Related Documents:** `constitution/constitution.md`, `specs/product-spec.md`
 
@@ -92,7 +93,7 @@ Visual distinction should not depend on color alone.
 
 ### 4.1 Overall Direction
 
-The exact visual direction remains an open design decision.
+Use a warm light background, dark text, green accents, generous space and expressive geometry on the homepage. Keep long-form project pages quieter for reading.
 
 The chosen direction should satisfy the following requirements:
 
@@ -121,7 +122,7 @@ The palette should define roles for:
 
 Color decisions should account for contrast, readability, and consistent application.
 
-**Open decision:** The specific palette, including whether the site uses a light theme, dark theme, or both, must be established during design exploration rather than assumed by this specification.
+The [base stylesheet](../src/styles/base.css) defines paper (`#f7f6f2`), ink (`#20231f`), dividers (`#deded5`), green accent (`#68af89`) and the darker action and focus color (`#347653`). Check contrast in each context, especially muted text and interactive states.
 
 ### 4.3 Typography
 
@@ -141,7 +142,7 @@ Font choices should balance personality with readability. Heading styles may pro
 
 Technical typography should be used when it improves the presentation of code, commands, identifiers, or other technical material—not as decoration applied indiscriminately.
 
-**Open decision:** Specific typefaces, font weights, and a type scale will be selected during design exploration.
+Use DM Sans for body copy, Manrope for major headings, DM Mono for eyebrow labels and Georgia for italic heading emphasis. Headings scale fluidly with CSS clamp rules. Keep technical text readable at narrow widths.
 
 ### 4.4 Spacing and Layout
 
@@ -250,7 +251,7 @@ Responsive behavior should account for:
 
 Breakpoints should be selected based on when the layout needs to change, rather than relying on device names alone.
 
-The exact breakpoints and layout rules will be determined during implementation planning and validated against real page content.
+Follow the layout rules in the feature stylesheets. On detail pages the sticky left sidebar stacks above the article at 760px and below. The intro uses its own available width and splits into two columns at 36rem. Preserve these independent thresholds when testing long titles and narrow windows.
 
 ---
 
@@ -327,35 +328,25 @@ A design that looks compelling in a single screenshot but fails across these exp
 
 The design system is ready to guide feature implementation when:
 
-- [ ] A coherent visual direction has been selected and documented.
-- [ ] The color palette and its intended semantic roles are defined.
-- [ ] Typography roles and a usable hierarchy are established.
-- [ ] Spacing and layout conventions are documented.
+- [x] A coherent visual direction has been selected and documented.
+- [x] The color palette and its intended semantic roles are defined.
+- [x] Typography roles and a usable hierarchy are established.
+- [x] Spacing and layout conventions are documented.
 - [ ] Shared navigation, link, and interactive-state conventions are established.
 - [ ] The design can accommodate both technical and personal content.
-- [ ] Responsive behavior is defined at the level needed to guide implementation.
-- [ ] Accessibility requirements are reflected in the design rules.
+- [x] Responsive behavior is defined at the level needed to guide implementation.
+- [x] Accessibility requirements are reflected in the design rules.
 - [ ] Representative pages demonstrate that the system works beyond the homepage.
 - [ ] Shared design decisions can be implemented without unnecessary duplication.
-- [ ] Remaining unresolved choices are explicitly documented rather than silently assumed.
+- [x] Remaining unresolved choices are explicitly documented rather than silently assumed.
 
 ---
 
-## 11. Open Design Decisions
+## 11. Remaining design review
 
-The following decisions require deliberate exploration and should not be finalized solely from generic portfolio conventions:
-
-- Primary visual direction and overall atmosphere.
-- Light theme, dark theme, or support for both.
-- Primary and accent colors.
-- Typeface selection and typography scale.
-- Degree of minimalism versus expressive visual detail.
-- Use of grids, borders, surfaces, and card treatments.
-- Role of photography, diagrams, and other media in the visual identity.
-- Appropriate level of animation and interaction.
-- How the design should balance professional credibility with personal character.
-
-These decisions should be evaluated together because the website's identity will emerge from the complete visual system rather than any isolated choice.
+- Check keyboard focus, contrast, reduced motion and text zoom on the hero, archive controls, contents links and any future About form.
+- Compare the featured list, archive grid and long-form detail template using the same project. Preserve consistent terms and hierarchy across their different layouts.
+- Validate empty results, filter wrapping and long titles when archive discovery is implemented. Check technical images at mobile widths and limit horizontal scrolling to content that needs it.
 
 ---
 
