@@ -1,9 +1,10 @@
 # Project Details Feature Specification
 
-**Status:** Draft  
+**Status:** Active MVP specification · Updated 2026-12-22
+
 **Feature:** Project Details  
 **Path:** `/projects/:slug`  
-**Depends on:** `constitution/constitution.md`, `specs/product-spec.md`, `specs/design-system-spec.md`, `plans/roadmap.md`, `specs/features/homepage.md`, `specs/features/projects-archive.md`
+**Depends on:** `constitution/constitution.md`, `specs/product-spec.md`, `specs/design-system-spec.md`, `plans/roadmap.md`, `specs/features/homepage.md`, `specs/features/project-archive.md`
 
 ## 1. Purpose
 
@@ -37,19 +38,11 @@ Project Details must:
 
 The page should communicate value at multiple levels: a concise overview for quick readers and deeper technical detail for those who want it.
 
-## 4. Existing Implementation
+## 4. Existing implementation
 
-The current site supports project-specific routes at `/projects/:slug`. However, the existing detail-page implementation is minimal and primarily displays a project title and a link back to the archive.
+[ProjectDetail.tsx](../../src/routes/ProjectDetail.tsx) resolves a catalog record by slug. A known slug always renders its intro and archive return link. Missing Markdown leaves a summary-only page. An unknown slug shows “Project not found” with a recovery link.
 
-The feature should extend this existing routing foundation into substantive project pages.
-
-Requirements:
-
-- Preserve the existing route structure unless implementation reveals a concrete reason to change it.
-- Use the project's stable slug to resolve the appropriate content.
-- Reuse existing site-wide layout and styling conventions where appropriate.
-- Integrate with the shared project information defined for the Homepage and Projects Archive.
-- Handle invalid slugs and missing project data gracefully.
+[Canvas-Lite](../../src/content/projects/canvas-lite.md) is the completed MVP example. It covers architecture, data modeling, authorization, enrollment, grading, API usage, local setup, validation, trade-offs and future work. The other 14 projects have catalog intros. Their editorial review remains open.
 
 ## 5. Core User Experience
 
@@ -69,26 +62,12 @@ The page should make the most important information easy to find without forcing
 
 The following sections define the information a project detail page should communicate. Not every project must contain every section, and the final visual hierarchy may vary based on the project's substance.
 
-### 6.1 Project Header
+### 6.1 Project header
 
-Each page must establish the project's identity and provide immediate context.
-
-Where applicable, display:
-
-- Project title.
-- A concise description.
-- Relevant technologies.
-- Project category or technical area.
-- Verified project status, if useful.
-- Links to a public repository, live demonstration, or relevant supporting materials.
-
-Requirements:
-
-- Make the project title and purpose immediately clear.
-- Keep the introduction concise.
-- Present technology labels consistently with the archive.
-- Do not show unavailable links as active controls.
-- Do not imply a live demonstration or public repository exists when it does not.
+- Show category, title and a one-sentence summary from the shared record. Keep the summary distinct from the deeper explanation below.
+- Render Date, Project type, Scope, Stack, My role and Result in a definition list with subtle dividers. Omit each absent value independently and hide an empty panel.
+- Show a GitHub link only when status is Public and a repository URL exists. Center it in the remaining space under the summary. Preserve safe new-tab behavior. The current template does not render demo links.
+- At a content width of 36rem or more, place the facts beside the summary. Stack them below at smaller widths. See the [completed intro plan](../../plans/features/project-intro.md).
 
 ### 6.2 Overview and Motivation
 
@@ -283,7 +262,12 @@ Requirements:
 - Content must be structured so additional project pages can be added without duplicating the page implementation.
 - The implementation should favor a maintainable content model appropriate to the size and expected growth of the site.
 
-The implementation roadmap should determine the appropriate representation, such as typed local project data and reusable React components, after considering the existing repository.
+### Writing and rendering a project
+
+1. Add or update the flat record in [projects.json](../../src/data/projects.json). The [archive field table](project-archive.md#7-project-information-and-shared-data) documents the shared keys. The optional `details` type is unused by the renderer.
+2. For longer content, add `src/content/projects/<slug>.md`. Vite imports these files as raw text. Start with the overview at H2, since the intro supplies the H1. Reference public assets by site path and supply meaningful alternative text.
+3. The route extracts H2 headings once and passes text and IDs to `ProjectTOC` and `ProjectDescription`. The latter uses React Markdown to render the article. Use unique plain-text headings whose lowercase, hyphenated IDs remain distinct. Nested H3 sections do not appear in the TOC.
+4. Show the TOC only when H2 headings exist. Above 760px it sits 12px from the left edge and sticks 80px from the top with internal scrolling for long lists. Center the article when space permits and preserve clearance at intermediate widths. At 760px and below the TOC flows above the intro.
 
 ## 9. Research and Content Verification
 
@@ -363,30 +347,19 @@ Project Details is ready for completion review when:
 - [ ] Personal contributions are represented accurately.
 - [ ] Relevant technical approaches and decisions are documented.
 - [ ] Results and quantitative claims are included only when supported by evidence.
-- [ ] Optional sections are omitted cleanly when not applicable.
+- [x] Optional sections are omitted cleanly when not applicable.
 - [ ] Shared metadata matches the Homepage and Projects Archive.
 - [ ] Repository, demonstration, and supporting links are verified before publication.
-- [ ] Unknown slugs display an appropriate not-found experience.
+- [x] Unknown slugs display an appropriate not-found experience.
 - [ ] Pages remain usable when optional data or visuals are missing.
 - [ ] Technical content remains readable across representative viewport sizes.
 - [ ] Keyboard accessibility, focus indicators, and image alternatives are addressed.
 - [ ] No known critical rendering, routing, or runtime defects remain.
-- [ ] The production build succeeds.
+- [x] The production build succeeds.
 
-## 14. Open Decisions
+## 14. Remaining decisions
 
-Resolve these during specification review and implementation planning:
-
-- What is the appropriate depth for each project based on its complexity and available evidence?
-- Which projects warrant architecture diagrams, screenshots, code excerpts, or performance charts?
-- Should project content be stored entirely in typed local data, or should some pages use separate content files?
-- How should team projects and collaborative research be presented?
-- How should projects with private repositories or incomplete documentation be handled?
-- Which projects have defensible quantitative results worth highlighting?
-- Should related projects be displayed, and what relationship should qualify a project for inclusion?
-- What common content structure provides consistency without forcing every project into an identical template?
-
-These decisions should be resolved based on actual project content and the existing repository rather than assumptions.
+Review each remaining project to decide how much evidence supports a writeup, which diagrams or benchmarks help the reader, and what can be published about collaborative or private work. Related-project navigation and demo presentation remain optional. No further Canvas-Lite content is required for the current MVP.
 
 ## 15. Definition of Done
 
@@ -401,5 +374,5 @@ Implementation phases, research checklists, progress, blockers, decisions, and v
 - `specs/design-system-spec.md`
 - `plans/roadmap.md`
 - `specs/features/homepage.md`
-- `specs/features/projects-archive.md`
+- `specs/features/project-archive.md`
 - `plans/features/project-details-rm.md`

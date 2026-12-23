@@ -1,29 +1,27 @@
 # Project detail intro redesign
 
-Use Canvas-Lite to test a compact intro that gives readers the context they need before the technical writeup.
+**Completed 2026-12-22** · [Project details roadmap](project-details-rm.md) · [Intro component](../../src/components/projects/ProjectIntro.tsx) · [Styles](../../src/styles/project-detail.css)
 
-## Layout
+## Final layout
 
-- On desktop, put the category, title, and one-sentence summary on the left and a compact facts panel on the right. Stack the panel below the summary on narrow screens.
-- Use a definition list with subtle row dividers for the facts panel.
-- Put the GitHub link below the panel when the project has a public repository URL.
+At an available content width of 36rem or more, show the category, title and one-sentence summary on the left and a definition list on the right. At narrower widths, stack the facts below the intro. Measure the content column because the sticky contents sidebar takes up part of the viewport.
 
-## Facts panel
+The final GitHub link sits **under the summary**, centered horizontally and vertically in the space left by the taller facts column. It appears only for a public project with a repository URL. Keep the GitHub and external-link icons decorative.
 
-| Field | What to show |
-|---|---|
-| Date | The project date or date range from the catalog. |
-| Project type | The context in which the work was done, such as personal work or graduate coursework. |
-| Scope | A short description of what the project covers. For Canvas-Lite, use “Backend API, relational database, and role-based access.” |
-| Stack | The existing technology list from the catalog. |
-| My role | Use “Solo developer” for solo projects. For team projects, describe the specific work you contributed. |
-| Result | An optional outcome. Use a measured result with its comparison baseline where available. A concrete qualitative outcome also works, such as “Working course and enrollment API with role-based permissions” for Canvas-Lite. Omit the row if it would repeat the scope. |
+## Facts in display order
 
-## Implementation
+| Label | Catalog value | Display rule |
+|---|---|---|
+| Date | `date` | Preserve the date or date range |
+| Project type | `projectType` | Use the verified context of the work |
+| Scope | `scope` | Summarize what the project covers |
+| Stack | `technologies` | Join the existing list with commas |
+| My role | `role` | Identify personal responsibility, including on team projects |
+| Result | `result` | Prefer a concrete outcome. Include a comparison baseline for measured gains |
 
-- [x] Add optional fields for project type, scope, role, and result to the shared project catalog. Reuse the existing date, technologies, summary, and repository URL.
-- [x] Fill in the Canvas-Lite metadata and confirm its project type and your role before publishing those fields.
-- [x] Render the panel in `ProjectIntro` and omit rows without values. Keep the intro summary brief so the Markdown overview can provide the technical detail.
-- [x] Check Canvas-Lite and a project with only the existing metadata at desktop and mobile widths.
+## Completed checks
 
-See the [Project Details roadmap](project-details-rm.md#8-phase-5--define-the-page-template-and-visual-structure) for the table of contents and writeup layout.
+- [x] Add optional flat fields for project type, scope, role and result to the shared Project type.
+- [x] Record Canvas-Lite as Personal Project and Sole Developer using the owner's catalog edits.
+- [x] Render each available fact independently, with subtle dividers and no empty panel.
+- [x] Check Canvas-Lite and Raft Key-Value Store at six widths. Verify the public link placement and its absence on the private project.

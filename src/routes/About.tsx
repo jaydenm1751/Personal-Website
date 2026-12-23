@@ -112,6 +112,10 @@ export default function About() {
         </article>
       </section>
 
+
+      {/* honeypot detection tests are commented out */}
+
+      {/*
       <section className="contact-form-section" aria-labelledby="contact-form-heading">
         <p className="eyebrow">GET IN TOUCH</p>
         <h2 id="contact-form-heading">Drop me a message.</h2>
@@ -176,10 +180,12 @@ export default function About() {
                 value={form.phone}
                 onChange={handleChange("phone")}
               />
+              */}
               {/* Temporary: honeypot checkbox repurposed as a hidden link.
                   href is left as "#" and navigation happens in onClick so the
                   real destination doesn't show up in the browser's hover
                   status bar or a quick view-source scan. */}
+              {/*
               <a
                 href="#"
                 id="no-phone-link"
@@ -196,6 +202,7 @@ export default function About() {
               >
                 Check here if no phone number
               </a>
+              */}
 
               {/* <label htmlFor="no-phone-flag" className="sr-only">
                 Check here if no phone number
@@ -209,6 +216,8 @@ export default function About() {
                 checked={noPhone}
                 onChange={(event) => setNoPhone(event.currentTarget.checked)}
               /> */}
+
+            {/*
             </div>
 
             <div className="form-field">
@@ -233,6 +242,7 @@ export default function About() {
           </form>
         )}
       </section>
+      */}
     </main>
   );
 }

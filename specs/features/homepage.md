@@ -1,6 +1,7 @@
 # Homepage Feature Specification
 
-**Status:** Draft  
+**Status:** Active MVP specification · Updated 2026-12-22
+
 **Feature:** Homepage  
 **Path:** `/`  
 **Depends on:** `constitution/constitution.md`, `specs/product-spec.md`, `specs/design-system-spec.md`, `plans/roadmap.md`
@@ -45,7 +46,7 @@ The current homepage already includes:
 - An established visual language using custom styling and multiple typefaces.
 - Links into other website content.
 
-The implementation should be evaluated before substantial redesign decisions are made. Existing components and styling should be preserved when they serve the intended experience.
+Home links to the archive and About, and offers local section navigation, direct email and social profiles. Public highlights link to GitHub and private ones explain repository access. Direct links from highlights to internal detail pages and resume access remain open.
 
 ## 5. Required Page Structure
 
@@ -97,14 +98,7 @@ Requirements:
 - Use a consistent presentation pattern for project cards or summaries.
 - Avoid presenting a project as complete, deployed, or publicly available unless that status is accurate.
 
-The initial candidates are the four projects already featured on the site:
-
-1. Canvas-Lite
-2. Raft Key-Value Store
-3. CUDA K-Means
-4. World Cup Outcome Predictor
-
-These are starting candidates, not an immutable list. Their descriptions, public links, status, and relative importance should be verified before the content is finalized.
+The current selection is Canvas-Lite, Raft Key-Value Store, CUDA K-Means and World Cup Outcome Predictor. Verify descriptions, availability and link destinations when the selection changes.
 
 The homepage and archive must not maintain conflicting versions of project information.
 
@@ -159,7 +153,7 @@ Homepage content must be accurate, concise, and maintainable.
 - Content should be structured so future updates do not require rewriting unrelated page sections.
 - The design must accommodate future additions without requiring a complete homepage rebuild.
 
-Where feasible, featured project content should be drawn from a shared project data source rather than separately hardcoded copies. The precise data model should be determined jointly with the Projects Archive and Project Details specifications.
+Read featured records from the shared catalog in order. Use `highlightDescription` when available and `description` otherwise. Build internal detail paths from `slug` regardless of repository visibility.
 
 ## 7. Interaction Requirements
 
@@ -222,29 +216,20 @@ The homepage is ready for completion review when:
 
 - [ ] Visitors can identify the site owner and understand the site's general purpose.
 - [ ] The hero establishes a clear, distinctive identity without excessive copy.
-- [ ] Primary navigation provides access to the Projects Archive and other intended destinations.
+- [x] Primary navigation provides access to the Projects Archive and other intended destinations.
 - [ ] Selected projects are presented consistently with accurate summaries and working detail links.
-- [ ] Visitors can navigate from the homepage to the broader project collection.
+- [x] Visitors can navigate from the homepage to the broader project collection.
 - [ ] Additional personal or professional context adds value without duplicating other pages.
 - [ ] All displayed claims, project statuses, and external links have been verified.
 - [ ] The layout works at representative desktop, tablet, and mobile widths.
 - [ ] Navigation and interactive elements work with a keyboard and expose visible focus.
 - [ ] The page follows the shared design-system rules.
 - [ ] No known critical rendering, navigation, or runtime defects remain.
-- [ ] The production build succeeds.
+- [x] The production build succeeds.
 
-## 12. Open Decisions
+## 12. Remaining decisions
 
-Resolve these during specification review or the design and implementation phases:
-
-- Should the existing hero and geometric illustration remain largely intact or be refined?
-- Which projects should receive homepage prominence after reviewing the complete project inventory?
-- What is the right balance of professional information and personal personality on the homepage?
-- Which professional links belong in the main navigation versus the footer or closing section?
-- Should featured project summaries use a shared data source with the archive from the beginning?
-- Which existing components and styles should be retained, adjusted, or consolidated?
-
-These decisions should be made using the current implementation and actual project content rather than speculative redesign.
+Choose the placement of the resume link once an approved resource is available. Review availability wording, profile selection and private repository messaging before launch. Preserve the existing hero and illustration during project navigation work.
 
 ## 13. Definition of Done
 
@@ -258,6 +243,6 @@ Implementation tasks, sequencing, progress, blockers, and verification evidence 
 - `specs/product-spec.md`
 - `specs/design-system-spec.md`
 - `plans/roadmap.md`
-- `specs/features/projects-archive.md`
+- `specs/features/project-archive.md`
 - `specs/features/project-details.md`
 - `plans/features/homepage-rm.md`
