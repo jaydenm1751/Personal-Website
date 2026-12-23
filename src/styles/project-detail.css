@@ -14,9 +14,79 @@
   line-height: 1.04;
 }
 
-.project-detail-page .project-tags {
-  padding: 0;
-  list-style: none;
+.project-intro {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+
+.project-intro h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.5rem, 8cqi, 4rem);
+  text-wrap: balance;
+}
+
+.project-summary {
+  margin: 0;
+  color: #495347;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.project-facts {
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+.project-facts dl,
+.project-facts dd {
+  margin: 0;
+}
+
+.project-facts dl > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.project-facts dl > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.project-facts dt {
+  color: #485c4c;
+  font-weight: 600;
+}
+
+.project-intro-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-repository {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  /* text-align: center; */
+  gap: 8px;
+  margin-block: auto;
+  padding-block: 14px;
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+@container (min-width: 36rem) {
+  .project-intro:has(.project-facts) {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 5cqi;
+  }
+
+  .project-facts dl > div:first-child {
+    padding-top: 0;
+  }
 }
 
 .back-link {
@@ -32,13 +102,13 @@
 }
 
 .project-detail-page > a,
-.project-intro > a {
+.project-repository {
   color: #347653;
   text-decoration: none;
 }
 
 .project-detail-page > a:hover,
-.project-intro > a:hover {
+.project-repository:hover {
   text-decoration: underline;
 }
 
@@ -97,6 +167,7 @@
 }
 
 .project-content {
+  container-type: inline-size;
   overflow-wrap: anywhere;
 }
 

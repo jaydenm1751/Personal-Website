@@ -10,7 +10,11 @@
       "description": "A learning management backend featuring role-based access control and a relational database.",
       "technologies": ["FastAPI", "PostgreSQL", "Docker"],
       "status": "Public",
-      "date": "February 2026"
+      "date": "February 2026",
+      "projectType": "Personal Project",
+      "scope": "Backend API, relational database, and role-based access.",
+      "role": "Sole Developer",
+      "result": "Students can submit assignments and instructors can grade them with scores and feedback."
     },
     {
       "slug": "raft-key-value-store",

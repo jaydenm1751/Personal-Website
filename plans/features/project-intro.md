@@ -21,9 +21,9 @@ Use Canvas-Lite to test a compact intro that gives readers the context they need
 
 ## Implementation
 
-- [ ] Add optional fields for project type, scope, role, and result to the shared project catalog. Reuse the existing date, technologies, summary, and repository URL.
-- [ ] Fill in the Canvas-Lite metadata and confirm its project type and your role before publishing those fields.
-- [ ] Render the panel in `ProjectIntro` and omit rows without values. Keep the intro summary brief so the Markdown overview can provide the technical detail.
-- [ ] Check Canvas-Lite and a project with only the existing metadata at desktop and mobile widths.
+- [x] Add optional fields for project type, scope, role, and result to the shared project catalog. Reuse the existing date, technologies, summary, and repository URL.
+- [x] Fill in the Canvas-Lite metadata and confirm its project type and your role before publishing those fields.
+- [x] Render the panel in `ProjectIntro` and omit rows without values. Keep the intro summary brief so the Markdown overview can provide the technical detail.
+- [x] Check Canvas-Lite and a project with only the existing metadata at desktop and mobile widths.
 
 See the [Project Details roadmap](project-details-rm.md#8-phase-5--define-the-page-template-and-visual-structure) for the table of contents and writeup layout.
