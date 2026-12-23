@@ -289,7 +289,7 @@ function Home() {
         <a className="wordmark footer-mark" href="#home" aria-label="Back to home" data-log="home:footer-wordmark">
           J<span>.</span>GM
         </a>
-        <span>v0.3.0</span>
+        <span>v0.3.1</span>
         <span>Made with curiosity, in Dallas, TX.</span>
         <a href="#home" data-log="home:footer-back-to-top">BACK TO TOP ↑</a>
         <span className="copyright">
